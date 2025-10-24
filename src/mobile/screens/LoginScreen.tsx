@@ -9,14 +9,18 @@ import {
   TouchableWithoutFeedback,
   Keyboard, // ⬅️ Necesitas importar Keyboard
   StyleSheet,
+  Image
 } from "react-native";
 import { useAuth } from "../../shared/auth/useAuth"; // Ajusta la ruta si es necesario
+
 
 export function MobileLoginScreen() {
   const { login, isLoading } = useAuth(); // 💡 Credenciales de mock precargadas para testing
   const [email, setEmail] = useState("test@demo.com");
   const [password, setPassword] = useState("password");
   const [showPassword, setShowPassword] = useState(false);
+
+  
 
   const handleLogin = async () => {
     // 1. Evita múltiples envíos
@@ -40,15 +44,26 @@ export function MobileLoginScreen() {
     // ⬅️ Toca cualquier parte fuera de un input para esconder el teclado
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <View style={styles.container}>
-        <Text style={styles.title}>Iniciar Sesión Móvil</Text>
+
+        <Image source={
+          require("../images/logo.png")}
+          style={styles.logo}
+          resizeMode="contain"
+        />
+
+
+        <Text style={styles.title}>Iniciar Sesión </Text>
+
+        <Text style={styles.subTitle}> Ingresa tu correo </Text>
         <TextInput
-          style={styles.input}
+          style={styles.correoContainer}
           placeholder="Correo Electrónico"
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
         />
+        <Text style={styles.subTitle}> Ingresa tu contraseña </Text>
         <View style={styles.passwordContainer}>
           <TextInput
             style={styles.passwordInput}
@@ -64,10 +79,14 @@ export function MobileLoginScreen() {
             <Text>{showPassword ? "Ocultar" : "Mostrar"}</Text>
           </TouchableOpacity>
         </View>
+
         <TouchableOpacity
-          style={styles.loginButton}
+          style={[
+            styles.loginButton,
+            { backgroundColor: isLoading || !email || !password ?  "#979797" : "#B43C3F" }
+          ]}
           onPress={handleLogin}
-          disabled={isLoading}
+          disabled={isLoading || !email || !password}
         >
           {isLoading ? (
             <ActivityIndicator color="#fff" />
@@ -75,6 +94,7 @@ export function MobileLoginScreen() {
             <Text style={styles.buttonText}>Iniciar Sesión</Text>
           )}
         </TouchableOpacity>
+
         <Text style={styles.hintText}>Usar: test@demo.com / password</Text>
       </View>
     </TouchableWithoutFeedback>
@@ -84,15 +104,24 @@ export function MobileLoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
+    alignItems: "center",
+    justifyContent: "flex-start",
     padding: 30,
-    backgroundColor: "#f9f9f9",
+    paddingTop: 60,
+    backgroundColor: "#ffffffff",
   },
   title: {
     fontSize: 28,
     fontWeight: "bold",
     marginBottom: 40,
-    textAlign: "center",
+    alignSelf: "flex-start",
+  },
+  subTitle: {
+    fontSize: 20,
+    color: "#000000ff",
+    marginBottom: 5 ,
+    height: 30,
+    alignSelf: "flex-start",
   },
   input: {
     height: 50,
@@ -107,12 +136,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: 50,
-    borderColor: "#ddd",
-    borderWidth: 1,
-    borderRadius: 8,
+    width: "90%",
+    borderColor: "#000000ff",
+    borderWidth: 2,
+    borderRadius: 20,
     marginBottom: 30,
     backgroundColor: "#fff",
+    alignSelf: "center",
   },
+  
+  correoContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    height: 50,
+    width: "90%",
+    borderColor: "#000000ff",
+    borderWidth: 2,
+    borderRadius: 20,
+    marginBottom: 30,
+    backgroundColor: "#fff",
+    alignSelf: "center",
+    marginTop: 70,
+    },
+
   passwordInput: {
     flex: 1,
     paddingHorizontal: 15,
@@ -122,14 +168,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   loginButton: {
-    backgroundColor: "#3498DB",
+    backgroundColor: "#979797",
     padding: 15,
     borderRadius: 8,
     alignItems: "center",
     height: 50,
   },
   buttonText: {
-    color: "#fff",
+    color: "#eceaeaff",
     fontSize: 18,
     fontWeight: "bold",
   },
@@ -138,5 +184,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#777",
     textAlign: "center",
+  },
+  logo: {
+    width: 700,
+    height: 300,
+    marginBottom: 20,
   },
 });
