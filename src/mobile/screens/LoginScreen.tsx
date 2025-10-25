@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     marginBottom: 30,
     backgroundColor: "#fff",
     alignSelf: "center",
-    marginTop: 70,
+    marginTop: 40,
     },
 
   passwordInput: {
@@ -186,8 +186,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   logo: {
-    width: 700,
-    height: 300,
+    width: 300,
+    height: 200,
     marginBottom: 20,
   },
 });
